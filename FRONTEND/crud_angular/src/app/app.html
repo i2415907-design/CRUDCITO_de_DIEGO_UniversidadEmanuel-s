@@ -1,0 +1,18 @@
+<nav class="app-nav">
+  <div class="app-nav__inner">
+    <a class="app-nav__brand" routerLink="/">CRUD de DIEGO</a>
+    <button class="app-nav__toggler" type="button" aria-label="Menú" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen">
+      <span class="app-nav__toggler-icon"></span>
+    </button>
+    <ul class="app-nav__menu" [class.app-nav__menu--open]="menuOpen">
+      <li><a class="app-nav__link" routerLink="/" routerLinkActive="app-nav__link--active" [routerLinkActiveOptions]="{ exact: true }">Personas</a></li>
+      <li><a class="app-nav__link" routerLink="/contacto-tipos" routerLinkActive="app-nav__link--active">Tipos de contacto</a></li>
+      <li><a class="app-nav__link" routerLink="/carreras" routerLinkActive="app-nav__link--active">Carreras</a></li>
+      <li><a class="app-nav__link" routerLink="/estudiantes" routerLinkActive="app-nav__link--active">Estudiantes</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="app-main">
+  <router-outlet />
+</main>

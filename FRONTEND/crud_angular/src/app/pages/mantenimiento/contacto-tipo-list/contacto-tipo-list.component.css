@@ -1,0 +1,138 @@
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.table-wrapper {
+  padding: 0;
+}
+
+table {
+  margin-bottom: 0;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  background-color: #f5f5f5;
+  color: #000;
+  border: 1px solid #e0e0e0;
+  font-weight: 600;
+  padding: 1rem;
+  text-align: left;
+}
+
+.table tbody td {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+}
+
+.table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.btn-sm {
+  border-radius: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-warning {
+  background: #666;
+  color: #fff;
+}
+
+.btn-warning:hover {
+  background: #444;
+}
+
+.btn-danger {
+  background: #999;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #777;
+}
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+}
+
+.modal-custom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 95vw);
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  z-index: 1050;
+  overflow: hidden;
+}
+
+.modal-header-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: #f7f7f7;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-title-custom {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.modal-close-btn:hover {
+  color: #111;
+}
+
+.modal-body-custom {
+  padding: 1.25rem;
+}
+
+.modal-footer-custom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #eee;
+}
+
+.text-danger {
+  color: #b00;
+  font-size: 0.85rem;
+}

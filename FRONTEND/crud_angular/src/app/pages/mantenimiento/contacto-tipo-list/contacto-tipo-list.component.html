@@ -1,0 +1,90 @@
+<div class="card">
+  <div class="card-body table-wrapper">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Código</th>
+            <th scope="col">Descripción</th>
+            <th scope="col">
+              <button type="button" class="btn btn-primary" (click)="abrirAgregar()">Agregar</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tipo of contactoTipos(); track tipo.id) {
+          <tr>
+            <td>{{ tipo.id }}</td>
+            <td>{{ tipo.codigo }}</td>
+            <td>{{ tipo.descripcion }}</td>
+            <td>
+              <button type="button" class="btn btn-sm btn-warning me-2" (click)="abrirEditar(tipo)">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger" (click)="eliminarContactoTipo(tipo)">Eliminar</button>
+            </td>
+          </tr>
+          <!-- Fila expandible con contactos -->
+          @if (tipo.contactos && tipo.contactos.length > 0) {
+          <tr>
+            <td colspan="4" class="p-0">
+              <div class="bg-light p-3">
+                <h6 class="mb-2">Contactos Usando Este Tipo ({{ tipo.contactos.length }})</h6>
+                <div class="row">
+                  @for (contacto of tipo.contactos; track contacto.id) {
+                  <div class="col-md-6 mb-2">
+                    <div class="border rounded p-2 bg-white">
+                      <strong>ID {{ contacto.id }}:</strong>
+                      @if (contacto.persona) {
+                        {{ contacto.persona.nombres }} {{ contacto.persona.apellidoPaterno }}
+                      } @else {
+                        Persona ID: {{ contacto.idPersona }}
+                      }
+                      <br><small class="text-muted">Valor: {{ contacto.valor }}</small>
+                    </div>
+                  </div>
+                  }
+                </div>
+              </div>
+            </td>
+          </tr>
+          }
+          } @empty {
+          <tr>
+            <td colspan="4" class="text-center">No hay registros para mostrar.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (mostrarModal) {
+  <div class="modal-backdrop-custom" (click)="cerrarModal()"></div>
+  <div class="modal-custom" role="dialog" aria-modal="true">
+    <div class="modal-header-custom">
+      <h3 class="modal-title-custom">{{ modoEdicion === 'crear' ? 'Nuevo tipo de contacto' : 'Editar tipo de contacto' }}</h3>
+      <button type="button" class="modal-close-btn" (click)="cerrarModal()" aria-label="Cerrar">&times;</button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="modal-body-custom">
+      <div class="form-group">
+        <label class="form-label" for="ct-codigo">Código</label>
+        <input id="ct-codigo" type="text" class="form-control" formControlName="codigo" placeholder="Ej: EMAIL" />
+        @if (form.get('codigo')?.invalid && form.get('codigo')?.touched) {
+          <small class="text-danger">Requerido</small>
+        }
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="ct-descripcion">Descripción</label>
+        <input id="ct-descripcion" type="text" class="form-control" formControlName="descripcion" placeholder="Ej: Correo electrónico" />
+        @if (form.get('descripcion')?.invalid && form.get('descripcion')?.touched) {
+          <small class="text-danger">Requerido</small>
+        }
+      </div>
+      <div class="modal-footer-custom">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </div>
+}

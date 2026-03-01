@@ -1,0 +1,93 @@
+<div class="card">
+  <div class="card-body table-wrapper">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Estudiante</th>
+            <th scope="col">Carrera</th>
+            <th scope="col">Matrícula</th>
+            <th scope="col">
+              <button type="button" class="btn btn-primary" (click)="abrirAgregar()">Agregar</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (estudiante of estudiantes(); track estudiante.id) {
+          <tr>
+            <td>{{ estudiante.id }}</td>
+            <td>
+              @if (estudiante.persona) {
+                {{ estudiante.persona.nombres }} {{ estudiante.persona.apellidoPaterno }} {{ estudiante.persona.apellidoMaterno }}
+              } @else {
+                ID Persona: {{ estudiante.idPersona }}
+              }
+            </td>
+            <td>
+              @if (estudiante.carrera) {
+                {{ estudiante.carrera.nombre }} ({{ estudiante.carrera.codigo }})
+              } @else {
+                ID Carrera: {{ estudiante.idCarrera }}
+              }
+            </td>
+            <td>{{ estudiante.matricula }}</td>
+            <td>
+              <button type="button" class="btn btn-sm btn-warning me-2" (click)="abrirEditar(estudiante)">Editar</button>
+              <button type="button" class="btn btn-sm btn-danger" (click)="eliminarEstudiante(estudiante)">Eliminar</button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="text-center">No hay registros para mostrar.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (mostrarModal) {
+  <div class="modal-backdrop-custom" (click)="cerrarModal()"></div>
+  <div class="modal-custom" role="dialog" aria-modal="true">
+    <div class="modal-header-custom">
+      <h3 class="modal-title-custom">{{ modoEdicion === 'crear' ? 'Nuevo estudiante' : 'Editar estudiante' }}</h3>
+      <button type="button" class="modal-close-btn" (click)="cerrarModal()" aria-label="Cerrar">&times;</button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="modal-body-custom">
+      <div class="form-group">
+        <label class="form-label" for="est-persona">Persona</label>
+        <select id="est-persona" class="form-control" formControlName="idPersona">
+          <option value="0">-- Seleccione persona --</option>
+          @for (p of personas(); track p.id) {
+            <option [value]="p.id">{{ p.nombres }} {{ p.apellidoPaterno }} {{ p.apellidoMaterno }}</option>
+          }
+        </select>
+        @if (form.get('idPersona')?.invalid && form.get('idPersona')?.touched) {
+          <small class="text-danger">Seleccione una persona</small>
+        }
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="est-carrera">Carrera</label>
+        <select id="est-carrera" class="form-control" formControlName="idCarrera">
+          <option value="0">-- Seleccione carrera --</option>
+          @for (c of carreras(); track c.id) {
+            <option [value]="c.id">{{ c.nombre }} ({{ c.codigo }})</option>
+          }
+        </select>
+        @if (form.get('idCarrera')?.invalid && form.get('idCarrera')?.touched) {
+          <small class="text-danger">Seleccione una carrera</small>
+        }
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="est-matricula">Matrícula</label>
+        <input id="est-matricula" type="text" class="form-control" formControlName="matricula" placeholder="Opcional" />
+      </div>
+      <div class="modal-footer-custom">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando">{{ guardando ? 'Guardando…' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </div>
+}

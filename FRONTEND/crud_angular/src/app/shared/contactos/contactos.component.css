@@ -1,0 +1,54 @@
+.contactos-wrapper {
+  display: block;
+}
+
+.minimal-list {
+  border: 1px solid #e0e0e0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.minimal-list .list-group-item {
+  border: none;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  color: #1a1a1a;
+}
+
+.minimal-list .list-group-item + .list-group-item {
+  border-top: 1px solid #e0e0e0;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
+.btn {
+  border: none;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn-danger {
+  background-color: #999;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background-color: #777;
+}
+
+.btn-success {
+  background-color: #000;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background-color: #333;
+}

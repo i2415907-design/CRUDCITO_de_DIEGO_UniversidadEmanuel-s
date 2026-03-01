@@ -1,0 +1,31 @@
+<div class="contactos-wrapper">
+  <form [formGroup]="contactoForm" (ngSubmit)="save()" class="d-flex gap-2 mb-2">
+    <select class="form-control" formControlName="idContactoTipo">
+      <option value="">Tipo...</option>
+      @for (t of contactoTipos(); track t.id) {
+        <option [value]="t.id">{{ t.descripcion }}</option>
+      }
+    </select>
+    <input class="form-control" formControlName="valor" placeholder="Valor" />
+    <button class="btn btn-primary" type="submit">Guardar</button>
+  </form>
+
+  @if (contactos().length === 0) {
+    <div class="text-muted">Sin contactos.</div>
+  }
+
+  <ul class="list-group minimal-list mt-2">
+    @for (c of contactos(); track c.id) {
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <div class="fw-semibold">{{ getTipoDesc(c.idContactoTipo) }}</div>
+          <div class="text-muted small">{{ c.valor }}</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-secondary" (click)="edit(c)">Editar</button>
+          <button class="btn btn-sm btn-outline-secondary" (click)="remove(c.id)">Eliminar</button>
+        </div>
+      </li>
+    }
+  </ul>
+</div>
